@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pharma Care - Customer Login</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body class="login-body">
+
+<div class="login-box">
+
+    <i class="fa-solid fa-user logo"></i>
+
+    <h2>Customer Login</h2>
+
+    <form id="customerLoginForm">
+
+        <div class="input-box">
+            <i class="fa-solid fa-user"></i>
+            <input type="text" id="cUsername" placeholder="Username">
+        </div>
+
+        <div class="input-box">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="cPassword" placeholder="Password">
+        </div>
+
+        <button type="submit">Login</button>
+
+    </form>
+
+    <p>Don't have an account? <a href="customer-register.html">Create one</a></p>
+
+    <p><a href="index.html">← Back to Home</a></p>
+
+    <p style="margin-top:8px;"><a href="login.html">Are you an admin? Login here</a></p>
+
+</div>
+
+<!-- data.js keeps the medicine catalog seeded even if this is the first page visited -->
+<script src="js/data.js"></script>
+<script src="js/customer-auth.js"></script>
+
+</body>
+</html>

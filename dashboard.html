@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pharma Care - Dashboard</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+
+<div class="sidebar">
+
+    <h2>💊 Pharma Care</h2>
+
+    <ul>
+        <li><a href="dashboard.html"><i class="fa-solid fa-house"></i> <span>Dashboard</span></a></li>
+        <li><a href="medicine.html"><i class="fa-solid fa-capsules"></i> <span>Medicines</span></a></li>
+        <li><a href="sales.html"><i class="fa-solid fa-cart-shopping"></i> <span>Sales</span></a></li>
+        <li><a href="customer.html"><i class="fa-solid fa-users"></i> <span>Customers</span></a></li>
+        <li><a href="supplier.html"><i class="fa-solid fa-truck"></i> <span>Suppliers</span></a></li>
+        <li><a href="report.html"><i class="fa-solid fa-chart-line"></i> <span>Reports</span></a></li>
+        <li><a href="settings.html"><i class="fa-solid fa-gear"></i> <span>Settings</span></a></li>
+        <li><a href="login.html"><i class="fa-solid fa-right-from-bracket"></i> <span>Logout</span></a></li>
+    </ul>
+
+</div>
+
+<div class="main-content">
+
+    <div class="topbar">
+
+        <h2>Dashboard</h2>
+
+        <div class="top-right">
+            <i class="fa-solid fa-bell"></i>
+            <div class="admin">
+                <img src="https://i.pravatar.cc/40" alt="Admin">
+                <span id="adminName">Admin</span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <i class="fa-solid fa-capsules"></i>
+            <h3 id="totalMedicines">0</h3>
+            <p>Total Medicines</p>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <h3 id="todaysSales">0</h3>
+            <p>Today's POS Sales</p>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-users"></i>
+            <h3 id="totalCustomers">0</h3>
+            <p>Registered Customers</p>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <h3 id="totalOrders">0</h3>
+            <p>Online Orders</p>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <h3 id="lowStock">0</h3>
+            <p>Low Stock</p>
+        </div>
+
+    </div>
+
+    <!-- Registered customers - shows who signed up and their last login,
+         so the admin can monitor who is using the storefront -->
+    <div class="section-box">
+
+        <h3><i class="fa-solid fa-user-check"></i> Registered Customers</h3>
+
+        <table class="data-table">
+
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Username</th>
+                    <th>Registered On</th>
+                    <th>Last Login</th>
+                </tr>
+            </thead>
+
+            <tbody id="customerAccountsTable"></tbody>
+
+        </table>
+
+    </div>
+
+    <!-- Online orders placed by customers through the storefront cart -->
+    <div class="section-box">
+
+        <h3><i class="fa-solid fa-bag-shopping"></i> Online Orders</h3>
+
+        <table class="data-table">
+
+            <thead>
+                <tr>
+                    <th>Invoice</th>
+                    <th>Customer</th>
+                    <th>Items</th>
+                    <th>Total</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="onlineOrdersTable"></tbody>
+
+        </table>
+
+    </div>
+
+    <div class="section-box">
+
+        <h3><i class="fa-solid fa-clock-rotate-left"></i> Recent POS Sales</h3>
+
+        <table class="data-table">
+
+            <thead>
+                <tr>
+                    <th>Invoice</th>
+                    <th>Customer</th>
+                    <th>Medicine</th>
+                    <th>Total</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody id="recentSales"></tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/common.js"></script>
+
+</body>
+</html>

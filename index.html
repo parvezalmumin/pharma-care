@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pharma Care - Online Pharmacy</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<header>
+
+    <!-- Clicking the logo always behaves exactly like clicking "Home" -->
+    <a href="index.html" class="logo" id="logoHome">💊 Pharma Care</a>
+
+    <nav>
+        <a href="index.html" id="navHome">Home</a>
+
+        <!-- Smooth-scrolls down to the medicines section on this page -->
+        <a href="#medicines" id="navMedicines">Medicines</a>
+
+        <a href="#features">Features</a>
+
+        <!-- Live search box - filters the medicine grid as the user types -->
+        <div class="nav-search">
+            <input type="text" id="searchInput" placeholder="Search medicines...">
+            <button type="button" id="searchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+
+        <!-- Cart icon opens the sliding cart drawer -->
+        <div class="cart-icon-wrap" id="cartIconBtn">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span class="cart-badge" id="cartBadge">0</span>
+        </div>
+
+        <!-- Account dropdown: separate entry points for customers and admins -->
+        <div class="account-dropdown" id="accountDropdown">
+            <span id="accountLabel"><i class="fa-solid fa-user"></i> Login</span>
+            <div class="dropdown-menu" id="accountMenu">
+                <!-- Filled in dynamically by store.js depending on login state -->
+            </div>
+        </div>
+    </nav>
+
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+    <div class="hero-text">
+        <h1>Your Trusted Online Pharmacy</h1>
+        <p>Order genuine medicines, baby &amp; mom care, herbal products, supplements and pet care essentials - delivered to your door.</p>
+        <a href="#medicines" class="btn-main">Shop Medicines</a>
+    </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section class="features" id="features">
+    <h2>Why Choose Pharma Care</h2>
+
+    <div class="feature-box">
+
+        <div class="card">
+            <i class="fa-solid fa-capsules"></i>
+            <h3>Genuine Medicines</h3>
+            <p>100% authentic products sourced directly from trusted manufacturers.</p>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-truck-fast"></i>
+            <h3>Free &amp; Fast Delivery</h3>
+            <p>Quick doorstep delivery with free shipping on every order.</p>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-headset"></i>
+            <h3>24/7 Customer Support</h3>
+            <p>Our support team is always ready to help with your queries.</p>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-shield-heart"></i>
+            <h3>Secure &amp; Easy Ordering</h3>
+            <p>Simple checkout with safe, encrypted account handling.</p>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-tags"></i>
+            <h3>Best Price Guarantee</h3>
+            <p>Competitive prices on medicines, supplements and pet care.</p>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-rotate-left"></i>
+            <h3>Easy Returns</h3>
+            <p>Hassle-free returns on damaged or wrongly delivered items.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- ============ MEDICINES / PRODUCT CATALOG ============ -->
+<section class="medicines-section" id="medicines">
+
+    <h2>Browse Our Medicines</h2>
+    <p class="section-subtitle">Every type of medicine in one place - tablets, syrups, herbal, supplements, baby &amp; mom care and pet care.</p>
+
+    <!-- Category filter chips - built dynamically from MEDICINE_CATEGORIES in data.js -->
+    <div class="category-bar" id="categoryBar"></div>
+
+    <p class="result-count" id="resultCount"></p>
+
+    <!-- Product cards are rendered here by store.js -->
+    <div class="product-grid" id="productGrid"></div>
+
+</section>
+
+<footer>
+    <p>© 2026 Pharma Care. All Rights Reserved.</p>
+</footer>
+
+<!-- ============ PRODUCT QUICK VIEW MODAL ============ -->
+<div class="modal" id="quickViewModal">
+    <div class="modal-content quick-view-content">
+        <div class="modal-header">
+            <h2>Medicine Details</h2>
+            <span class="close" id="closeQuickView">&times;</span>
+        </div>
+        <div id="quickViewBody"></div>
+    </div>
+</div>
+
+<!-- ============ CART DRAWER ============ -->
+<div class="cart-overlay" id="cartOverlay">
+    <div class="cart-drawer">
+
+        <div class="cart-drawer-header">
+            <h3><i class="fa-solid fa-cart-shopping"></i> Your Cart</h3>
+            <span class="close" id="closeCart">&times;</span>
+        </div>
+
+        <div class="cart-items" id="cartItemsBox"></div>
+
+        <div class="cart-drawer-footer">
+            <div class="cart-total-row">
+                <span>Total</span>
+                <span>৳ <span id="cartTotal">0</span></span>
+            </div>
+            <button class="order-btn" id="placeOrderBtn"><i class="fa-solid fa-check"></i> Place Order</button>
+        </div>
+
+    </div>
+</div>
+
+<!-- data.js must load first so the shared medicine catalog exists -->
+<script src="js/data.js"></script>
+<script src="js/customer-auth.js"></script>
+<script src="js/store.js"></script>
+<script src="js/cart.js"></script>
+
+</body>
+</html>

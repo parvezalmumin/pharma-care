@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pharma Care - Medicines (Admin)</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+
+<!-- This page is for ADMIN use only - common.js redirects
+     anyone without an active admin session back to login.html -->
+
+<div class="sidebar">
+
+    <h2>💊 Pharma Care</h2>
+
+    <ul>
+        <li><a href="dashboard.html"><i class="fa-solid fa-house"></i> <span>Dashboard</span></a></li>
+        <li><a href="medicine.html"><i class="fa-solid fa-capsules"></i> <span>Medicines</span></a></li>
+        <li><a href="sales.html"><i class="fa-solid fa-cart-shopping"></i> <span>Sales</span></a></li>
+        <li><a href="customer.html"><i class="fa-solid fa-users"></i> <span>Customers</span></a></li>
+        <li><a href="supplier.html"><i class="fa-solid fa-truck"></i> <span>Suppliers</span></a></li>
+        <li><a href="report.html"><i class="fa-solid fa-chart-line"></i> <span>Reports</span></a></li>
+        <li><a href="settings.html"><i class="fa-solid fa-gear"></i> <span>Settings</span></a></li>
+        <li><a href="login.html"><i class="fa-solid fa-right-from-bracket"></i> <span>Logout</span></a></li>
+    </ul>
+
+</div>
+
+<div class="main-content">
+
+    <div class="topbar">
+
+        <h2>Medicine Management</h2>
+
+        <div class="top-right">
+            <input type="text" id="searchMedicine" placeholder="Search Medicine">
+            <button class="add-btn" id="openModal"><i class="fa-solid fa-plus"></i> Add Medicine</button>
+        </div>
+
+    </div>
+
+    <p style="color:#64748b; margin-bottom:15px; font-size:14px;">
+        <i class="fa-solid fa-circle-info"></i> Every medicine added here instantly appears in the customer storefront catalog.
+    </p>
+
+    <table class="data-table">
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Medicine Name</th>
+                <th>Category</th>
+                <th>Company</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Expiry</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="medicineTable"></tbody>
+
+    </table>
+
+</div>
+
+<div class="modal" id="medicineModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2 id="modalTitle">Add Medicine</h2>
+            <span class="close" id="closeModal">&times;</span>
+        </div>
+
+        <form id="medicineForm">
+
+            <div class="form-group">
+                <label>Medicine Name</label>
+                <input type="text" id="medicineName" placeholder="Enter Medicine Name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Category</label>
+                <select id="medicineCategory" required>
+                    <option value="">Select Category</option>
+                    <option value="Tablet">Tablet</option>
+                    <option value="Capsule">Capsule</option>
+                    <option value="Syrup">Syrup</option>
+                    <option value="Injection">Injection</option>
+                    <option value="Cream">Cream</option>
+                    <option value="Drops">Drops</option>
+                    <option value="Baby & Mom Care">Baby &amp; Mom Care</option>
+                    <option value="Herbal">Herbal</option>
+                    <option value="Supplement">Supplement</option>
+                    <option value="Pet Care">Pet Care</option>
+                    <option value="Veterinary">Veterinary</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Company</label>
+                <input type="text" id="medicineCompany" placeholder="Company Name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Price (৳)</label>
+                <input type="number" id="medicinePrice" placeholder="Enter Price" min="0" required>
+            </div>
+
+            <div class="form-group">
+                <label>Stock</label>
+                <input type="number" id="medicineStock" placeholder="Enter Stock" min="0" required>
+            </div>
+
+            <div class="form-group">
+                <label>Expiry Date</label>
+                <input type="date" id="medicineExpiry" required>
+            </div>
+
+            <div class="form-group">
+                <label>Short Description (shown to customers)</label>
+                <input type="text" id="medicineDescription" placeholder="e.g. Relieves fever and body pain">
+            </div>
+
+            <button type="submit" class="save-btn" id="saveButton">Save Medicine</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/medicine.js"></script>
+<script src="js/common.js"></script>
+
+</body>
+</html>

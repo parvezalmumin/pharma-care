@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pharma Care - Sales</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+
+<div class="sidebar">
+
+    <h2>💊 Pharma Care</h2>
+
+    <ul>
+        <li><a href="dashboard.html"><i class="fa-solid fa-house"></i> <span>Dashboard</span></a></li>
+        <li><a href="medicine.html"><i class="fa-solid fa-capsules"></i> <span>Medicines</span></a></li>
+        <li><a href="sales.html"><i class="fa-solid fa-cart-shopping"></i> <span>Sales</span></a></li>
+        <li><a href="customer.html"><i class="fa-solid fa-users"></i> <span>Customers</span></a></li>
+        <li><a href="supplier.html"><i class="fa-solid fa-truck"></i> <span>Suppliers</span></a></li>
+        <li><a href="report.html"><i class="fa-solid fa-chart-line"></i> <span>Reports</span></a></li>
+        <li><a href="settings.html"><i class="fa-solid fa-gear"></i> <span>Settings</span></a></li>
+        <li><a href="login.html"><i class="fa-solid fa-right-from-bracket"></i> <span>Logout</span></a></li>
+    </ul>
+
+</div>
+
+<div class="main-content">
+
+    <div class="topbar">
+        <h2>Sales Management</h2>
+        <div class="top-right">
+            <input type="text" placeholder="Search Sale" id="searchSale">
+        </div>
+    </div>
+
+    <div class="sale-wrapper">
+
+        <div class="sale-form">
+
+            <h3><i class="fa-solid fa-cart-plus"></i> Create New Sale</h3>
+
+            <label>Customer Name</label>
+            <input type="text" id="customerName" placeholder="Enter customer name">
+
+            <label>Medicine</label>
+            <select id="medicineSelect">
+                <option value="">Select Medicine</option>
+            </select>
+
+            <label>Available Stock</label>
+            <input type="text" id="stock" readonly placeholder="Stock">
+
+            <label>Quantity</label>
+            <input type="number" id="quantity" min="1" value="1">
+
+            <label>Unit Price</label>
+            <input type="number" id="price" readonly placeholder="Price">
+
+            <button onclick="addToCart()"><i class="fa-solid fa-plus"></i> Add to Cart</button>
+
+        </div>
+
+        <div class="cart-section section-box">
+
+            <h3><i class="fa-solid fa-cart-shopping"></i> Current Sale</h3>
+
+            <table class="data-table">
+
+                <thead>
+                    <tr>
+                        <th>Medicine</th>
+                        <th>Qty</th>
+                        <th>Price</th>
+                        <th>Total</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="cartTable"></tbody>
+
+            </table>
+
+            <div class="total-box">
+
+                <h3>Grand Total: ৳ <span id="grandTotal">0</span></h3>
+
+                <button class="complete-btn" onclick="completeSale()"><i class="fa-solid fa-check"></i> Complete Sale</button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="section-box">
+
+        <h3><i class="fa-solid fa-clock-rotate-left"></i> Sales History</h3>
+
+        <table class="data-table">
+
+            <thead>
+                <tr>
+                    <th>Invoice</th>
+                    <th>Customer</th>
+                    <th>Medicine</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody id="salesHistory"></tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/sales.js"></script>
+<script src="js/common.js"></script>
+
+</body>
+</html>
